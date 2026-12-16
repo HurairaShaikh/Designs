@@ -15,11 +15,13 @@ footer a {
     display: flex;
     color: #aaa3d0;
 }
-.foot-section span{
+
+.foot-section span {
     color: #fff;
     text-transform: uppercase;
     letter-spacing: 5%;
 }
+
 .foot3 {
     display: flex;
     flex-direction: column;
