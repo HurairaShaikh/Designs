@@ -1,0 +1,26 @@
+:root {}
+
+body {
+    background-color: #08041a;
+    ;
+}
+
+footer a {
+    text-decoration: none;
+    color: #aaa3d0;
+
+}
+
+.foot-section {
+    display: flex;
+    color: #aaa3d0;
+}
+.foot-section span{
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 5%;
+}
+.foot3 {
+    display: flex;
+    flex-direction: column;
+}
