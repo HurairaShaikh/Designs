@@ -46,7 +46,7 @@ body {
 }
 
 .role-teacher,
-.role-teacher,
+.role-artist,
 .role-entrepreneur {
     position: relative;
 }
@@ -54,7 +54,7 @@ body {
 .role-artist .title h2 {
     position: absolute;
     font-size: 154px;
-    left: 38%;
+    left: 8%;
 }
 
 .role-entrepreneur .title h2 {
@@ -73,8 +73,8 @@ body {
 
 .hover-img2 {
     position: absolute;
-    left: 650px;
-    top: 34px;
+    left: 0px;
+    top: -66px;
     transition: 3s;
 }
 
@@ -110,4 +110,65 @@ body {
 .role-artist:hover .hover-img2,
 .role-entrepreneur:hover .hover-img3 {
     transform: translateY(-2%);
+}
+
+@media screen and (max-width:767px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .role-boxes {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 80px;
+    }
+
+    .role-boxes .role-img img {
+        width: 350px;
+    }
+
+    .role-teacher .title h2 {
+        font-size: 82px;
+    }
+
+    .role-entrepreneur .title h2 {
+        font-size: 49px;
+    }
+
+    .role-artist .title h2 {
+        font-size: 94px;
+        left: 8%;
+    }
+
+    .hover-img2 {
+        left: 5px;
+        top: -34px;
+    }
+}
+
+@media screen and (max-width:400px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .role-boxes .role-img img {
+        width: 300px;
+    }
+
+    .role-teacher .title h2 {
+        font-size: 70px;
+    }
+
+    .role-entrepreneur .title h2 {
+        font-size: 41px;
+    }
+
+    .role-artist .title h2 {
+        font-size: 84px;
+    }
 }
