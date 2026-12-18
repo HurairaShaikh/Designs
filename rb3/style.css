@@ -1,7 +1,7 @@
 @font-face {
     font-family: "Cal Sans";
-    src: url(./CalSans-Regular.woff2) format(woff2),
-        url(./CalSans-Regular.woff) format(woff);
+    src: url(./Public/CalSans-Regular.woff2) format(woff2),
+        url(./Public/CalSans-Regular.woff) format(woff);
     font-style: normal;
     font-display: swap;
     font-weight: 400;
