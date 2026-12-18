@@ -112,6 +112,29 @@ body {
     transform: translateY(-2%);
 }
 
+@media screen and (max-width:1033px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .role-boxes {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 80px;
+    }
+
+    .hover-img3 {
+        top: -64px;
+        left: 0px;
+    }
+
+    .role-entrepreneur .title h2 {
+        left: 22px;
+    }
+}
+
 @media screen and (max-width:767px) {
 
     html,
@@ -143,8 +166,8 @@ body {
     }
 
     .hover-img2 {
-        left: 5px;
-        top: -34px;
+        left: 0px;
+        top: -38px;
     }
 }
 
