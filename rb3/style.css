@@ -112,35 +112,6 @@ body {
     transform: translateY(-2%);
 }
 
-/* @media screen and (min-width: 1702px) {
-
-    html,
-    body {
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    .role-boxes .role-img img {
-        width: 650px;
-    }
-
-    .role-entrepreneur .title h2 {
-        font-size: 91px;
-        left: 1%;
-        top: 15%;
-    }
-
-    .hover-img3 {
-        top: -70px;
-        left: 0px;
-    }
-
-    .hover-img2 {
-        top: -72px;
-    }
-}
-
-
 @media screen and (min-width:1033px) and (max-width:1400px) {
 
     html,
