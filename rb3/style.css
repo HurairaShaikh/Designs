@@ -140,27 +140,6 @@ body {
     }
 }
 
-@media screen and (max-width: 1701px) {
-
-    html,
-    body {
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    .role-boxes {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 90px;
-    }
-
-    .role-boxes .role-img img {
-        width: 100%;
-    }
-
-    .role-teacher .title h2 {
-        font-size: 183px;
-        left: 4%;
-    }
 
 @media screen and (min-width:1033px) and (max-width:1400px) {
 
