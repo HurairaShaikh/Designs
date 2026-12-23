@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBIII's Digital Design Portfolio</title>
+
+    <style>
+        @font-face {
+            font-family: "Cal Sans";
+            src: url(https://static.wixstatic.com/ufonts/3eb607_68febaaf3ca74a4384268cbb26b4b50d/file.woff2) format(woff2);
+            font-style: normal;
+            font-display: swap;
+            font-weight: 400;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rb3-font-family: "Cal Sans", sans-serif;
+            --rb3-bg-color: #EBE1D9;
+            --rb3-light-color: #ffffff;
+            --rb3-dark-color: #111111;
+        }
+
+        body {
+            background-color: var(--rb3-bg-color);
+            font-family: var(--rb3-font-family);
+            color: var(--rb3-dark-color);
+        }
+
+        /* ====================
+           Portfolio & Tabs
+        ==================== */
+        .portfolio-section {
+            padding: 40px 8% 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-family: var(--rb3-font-family);
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #444;
+            cursor: pointer;
+            padding-bottom: 4px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            color: var(--rb3-dark-color);
+        }
+
+        .tab-btn.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--rb3-dark-color);
+        }
+
+        /* ====================
+           Gallery Masonry Grid
+        ==================== */
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 16px;
+        }
+
+        .gallery-card {
+            display: block;
+            width: 100%;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--rb3-light-color);
+            background-color: #222;
+            break-inside: avoid;
+            cursor: pointer;
+        }
+
+        .gallery-card.hide {
+            display: none;
+        }
+
+        .gallery-card img,
+        .gallery-card video {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Only corner arrow icon (No text, no gradient) */
+        .card-icon {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            width: 28px;
+            height: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-family: sans-serif;
+            color: var(--rb3-light-color);
+            z-index: 2;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hover Overlay (Text Center) */
+        .card-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            z-index: 3;
+            transition: opacity 0.35s ease;
+        }
+
+        .hover-text {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            color: var(--rb3-light-color);
+            transform: translateY(15px);
+            transition: transform 0.35s ease;
+        }
+
+        /* Hover States */
+        .gallery-card:hover img,
+        .gallery-card:hover video {
+            transform: scale(1.06);
+        }
+
+        .gallery-card:hover .card-icon {
+            opacity: 0;
+        }
+
+        .gallery-card:hover .card-hover-overlay {
+            opacity: 1;
+        }
+
+        .gallery-card:hover .hover-text {
+            transform: translateY(0);
+        }
+
+        /* ====================
+           Responsive Breakpoints
+        ==================== */
+        @media (max-width: 900px) {
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .portfolio-section {
+                padding: 30px 5% 60px;
+            }
+
+            .gallery-grid {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Gallery Section -->
+    <section class="portfolio-section">
+        <div class="container">
+
+            <!-- Gallery Filter Tabs -->
+            <div class="filter-tabs" id="filterTabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="advertising">Advertising Graphics</button>
+                <button class="tab-btn" data-filter="infographics">Infographics</button>
+                <button class="tab-btn" data-filter="flyers">Flyers</button>
+                <button class="tab-btn" data-filter="email">Email Marketing</button>
+                <button class="tab-btn" data-filter="videos">Videos</button>
+                <button class="tab-btn" data-filter="other">Other</button>
+            </div>
+
+            <!-- Gallery Grid (3-Column Masonry Order) -->
+            <div class="gallery-grid" id="galleryGrid">
+
+                <!-- Column 1 -->
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_f697b97d2e134c29adf4976dffd3f5bf~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+            <img src="https://static.wixstatic.com/media/3eb607_a0ea6fa236984073a457ccfbec9aa3d3~mv2.webp" alt="Infographics">
+            <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                        stroke-linejoin="round" stroke="white" />
+                </svg>
+            </span>
+            <div class="card-hover-overlay">
+                <span class="hover-text">Infographics</span>
+            </div>
+        </a>
+                <div class="gallery-card video-card" data-category="videos"
+                onclick="window.location.href='https://www.rb3artistry.com/portfolio-collections/my-portfolio/email-campaigns'">
+                <!-- Video preview ya image thumbnail yahan lagayein -->
+                <video
+                src="https://video.wixstatic.com/video/3eb607_52956f428ba44d468bce65ec79b44629/360p/mp4/file.mp4"
+                poster="https://placehold.co/400x360/a87c6f/ffffff?text=Videos+Preview" muted loop playsinline
+                autoplay></video>
+                <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                    stroke-linejoin="round" stroke="white" />
+                </svg>
+            </span>
+            <div class="card-hover-overlay">
+                <span class="hover-text">Videos</span>
+            </div>
+        </div>
+        <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+            <img src="https://static.wixstatic.com/media/3eb607_ff6f036de24b41249703d9959c00e278~mv2.webp" alt="Infographics">
+            <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                        stroke-linejoin="round" stroke="white" />
+                </svg>
+            </span>
+            <div class="card-hover-overlay">
+                <span class="hover-text">Infographics</span>
+            </div>
+        </a>
+        
+        <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_63495d7ab4cc496a9bc8003681b6711e~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                
+                <!-- Column 2 -->
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_c1057ffee8e34f7392f6e5ab7446e583~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                        stroke-linejoin="round" stroke="white" />
+                    </svg>
+                </span>
+                <div class="card-hover-overlay">
+                    <span class="hover-text">Infographics</span>
+                </div>
+            </a>
+            <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                class="gallery-card" data-category="advertising">
+                <img src="https://static.wixstatic.com/media/3eb607_b9c476fec0e94a2797a6de6c8f1a913c~mv2.webp"
+                    alt="Advertising Graphics">
+                <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                            stroke-linejoin="round" stroke="white" />
+                    </svg>
+                </span>
+                <div class="card-hover-overlay">
+                    <span class="hover-text">Advertising Graphics</span>
+                </div>
+            </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_dc82b7eedd244f8f947f61fb7eb17974~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_cccffef01b444e65816aac7f570e2143~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_51194093e8ce42c8b0a3e64b4a0be0df~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_d81e6e89528047efada9caaa4f397fdb~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_54b7909b59f84c21ac06ec135e67f5e4~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_195b4dafb4154dec989d60d93d0f0110~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_107ea9150ed34e568d9818d83794d72a~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_38ce6dc40bc04fd08bdb7ff565ef1b23~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+                <div class="gallery-card video-card" data-category="videos"
+                    onclick="window.location.href='https://www.rb3artistry.com/portfolio-collections/my-portfolio/email-campaigns'">
+                    <!-- Video preview ya image thumbnail yahan lagayein -->
+                    <video
+                        src="https://video.wixstatic.com/video/3eb607_d86198934db2472ba5dd6b857e750801/360p/mp4/file.mp4"
+                        poster="https://placehold.co/400x360/a87c6f/ffffff?text=Videos+Preview" muted loop playsinline
+                        autoplay></video>
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Videos</span>
+                    </div>
+                </div>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_6910113075f94515a9371408862b3c3d~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_946c32742a0d4749b68204f75a74c204~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_a28ec5c6249e4af39b6c5d26281a93ed~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_cf101ed05f8b4fc4ba51e4c0cf234c14~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+
+                <!-- Column 3: Video Div -->
+                <div class="gallery-card video-card" data-category="videos"
+                    onclick="window.location.href='https://www.rb3artistry.com/portfolio-collections/my-portfolio/email-campaigns'">
+                    <!-- Video preview ya image thumbnail yahan lagayein -->
+                    <video
+                        src="https://video.wixstatic.com/video/3eb607_ec235156b9e14657a1e6800fa06ae43b/360p/mp4/file.mp4"
+                        poster="https://placehold.co/400x360/a87c6f/ffffff?text=Videos+Preview" muted loop playsinline
+                        autoplay></video>
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Videos</span>
+                    </div>
+                </div>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_93bb8c8161b443178f0d7efe26a4e6df~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_a06c55f4ffe34663b5faf4e12bdd58da~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_aaf32f48d2244bfbba578119fcaf3448~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_0e9aa8267d9f489f9c7b068f40a8fd7d~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_e7fd271cb4124d15b167c946b61b999f~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_91f6046c4db848129221b590ee1de963~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_ae739021715146ff94d8460ca026af18~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_5838445f83244d2db7c681da9644559c~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_c6f70f91b314435b9e1139a60a444f30~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_1ff3bf9ddaa64634aad0726352babf9e~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_a39fe5648ad642de8999acbe9fe2b25b~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_5fd017f6b894464ca4f6b2b47c5dc38a~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_dce207b602d249fdace45faf07ce5e64~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_d9b83ef828854350b5816f533a4de747~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_7392a1f7b5054176bf04e3d9a216d81a~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_5b8e143a80ee436e8203fa5d29ed8c54~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_68e39acae158408c958743b5353e7daa~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_7728d38c7cdf41ff9ff6009a2a24019d~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_26737f00b9da4c64aa776308676341fd~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_c075a7626f544c988434e6a6e2bff3d7~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_bf9275edebd24313b4539124a97a5ff9~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_ccde81f8442241089f3b7200bfc80f18~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_840bb9659132419ab54ae8edb3cc8e0c~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_ab3af102c15d463cb75c39ae19e9a703~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_bf46f0cc44074d42aa80ef05d3507dda~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_ae739021715146ff94d8460ca026af18~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_b27a90f2092b4bc4aeb453aa91745add~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_767a0d526d754358abdec607ecb8502c~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_4f2595a1c6474df8ba5993a17de5361f~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/abstract-art-marketing-graphics"
+                    class="gallery-card" data-category="email">
+                    <img src="https://static.wixstatic.com/media/3eb607_178d96dbc8594887adbc5a65dc5adead~mv2.webp"
+                        alt="Email Marketing">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Email Marketing</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_fb346f926a0a4a94a96f69fce99d9829~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/flyers" class="gallery-card" data-category="flyers">
+                    <img src="https://static.wixstatic.com/media/3eb607_0f53d2c2f9b74a99b9e0335491db75ec~mv2.webp" alt="Flyers">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Flyers</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_6994297553d24fee990fd17a0d5c0f12~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_f2b5672080904df7af2ccbc081bcecba~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_b59c70cebd8941bd980e3594fb65314f~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/advertising-graphics"
+                    class="gallery-card" data-category="advertising">
+                    <img src="https://static.wixstatic.com/media/3eb607_13bffd1375044e2981d138c7042cab96~mv2.webp"
+                        alt="Advertising Graphics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Advertising Graphics</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/%22other%22-graphics" class="gallery-card" data-category="other">
+                    <img src="https://static.wixstatic.com/media/3eb607_5cbc395654a74cf4b263cbd3f96a4e88~mv2.webp" alt="Other Designs">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Other Designs</span>
+                    </div>
+                </a>
+                <a href="https://www.rb3artistry.com/portfolio-collections/my-portfolio/infographics" class="gallery-card" data-category="infographics">
+                    <img src="https://static.wixstatic.com/media/3eb607_d1fdd74d20cf496a865ccd0d909c3e48~mv2.webp" alt="Infographics">
+                    <span class="card-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.5 9.94444L9.94444 0.5M9.94444 7.58333V0.5H2.86111" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="white" />
+                        </svg>
+                    </span>
+                    <div class="card-hover-overlay">
+                        <span class="hover-text">Infographics</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabButtons = document.querySelectorAll(".tab-btn");
+            const galleryCards = document.querySelectorAll(".gallery-card");
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    // Active tab styling update karein
+                    tabButtons.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    const filterValue = btn.getAttribute("data-filter");
+
+                    // Cards filter karein
+                    galleryCards.forEach((card) => {
+                        const cardCategory = card.getAttribute("data-category");
+
+                        if (filterValue === "all" || cardCategory === filterValue) {
+                            card.classList.remove("hide");
+                        } else {
+                            card.classList.add("hide");
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

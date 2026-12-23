@@ -13,7 +13,7 @@ var swiper = new Swiper('.mySwiper', {
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
     },
-    effect:"fade",
+    effect: "fade",
     pagination: {
         el: '.swiper-pagination',
         clickable: true,
@@ -23,7 +23,7 @@ var swiper = new Swiper('.mySwiper', {
 });
 var swiperMob = new Swiper('.mySwiperMob', {
     loop: true,
-    effect:"fade",
+    effect: "fade",
     autoplay: {
         delay: 3000,
         disableOnInteraction: false,
@@ -41,10 +41,10 @@ var swiperMob = new Swiper('.mySwiperMob', {
 var swiperMobCards2 = new Swiper('.mySwiperCards2', {
     // effect:"cards",
     breakpoints: {
-        576: { slidesPerView: 1,  },
+        576: { slidesPerView: 1, spaceBetween:20, },
         768: { slidesPerView: 1.6, spaceBetween: 10 },
         1032: { slidesPerView: 2, spaceBetween: 10 },
-        1200: { slidesPerView: 3, spaceBetween: 24 }
+        1200: { slidesPerView: 3, spaceBetween: 10, }
     },
     loop: true,
 
@@ -52,8 +52,12 @@ var swiperMobCards2 = new Swiper('.mySwiperCards2', {
 
 // Third Section Slider
 var mySwiperThirdSec = new Swiper('.mySwiperThirdSec', {
-    slidesPerView: 2,
-    spaceBetween: 20,
+    breakpoints: {
+        576: { slidesPerView: 2, spaceBetween: 20 },
+        768: { slidesPerView: 2, spaceBetween: 20 },
+        1032: { slidesPerView: 2, spaceBetween: 20, },
+        1200: { slidesPerView: 4, spaceBetween: 10, }
+    },
     // effect: "fade",
     loop: true,
     pagination: {

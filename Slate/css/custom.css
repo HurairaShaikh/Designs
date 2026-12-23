@@ -44,6 +44,7 @@
     --slate-font-lg: 32px;
     --slate-font-md: 16px;
     --slate-font-sm: 14px;
+    --slate-font-xsmm: 13px;
     --slate-font-xsm: 12px;
     --slate-font-ssm: 10px;
     --slate-font-xxsm: 9px;
@@ -75,6 +76,8 @@
 body {
     background-color: var(--slate-body-color);
     font-family: var(--slate-body-family);
+    overflow-x: hidden;
+    height: 100%;
 }
 
 h1,
@@ -97,7 +100,7 @@ h2 {
     color: var(--slate-light-black);
 }
 
-h6 {
+h3 {
     text-transform: uppercase;
     color: var(--slate-light-black);
 }
@@ -177,9 +180,13 @@ h6 {
     font-size: var(--slate-font-sm);
     padding: 0px 10px;
     position: absolute;
-    left: 17px;
+    left: 0px;
     top: 42px;
     z-index: 2;
+}
+
+.nav-bar {
+    padding-left: 20px;
 }
 
 .nav-bar a {
@@ -287,7 +294,7 @@ h6 {
     flex-direction: column;
     /* align-items: center; */
     justify-self: center;
-    margin-left: 25px;
+    margin-left: 50px;
     margin-top: 30px;
     padding: 10px;
 }
@@ -296,6 +303,10 @@ h6 {
     font-size: var(--slate-font-sm);
     text-decoration: none;
     color: var(--slate-light-black);
+}
+
+.second-sec-inner p {
+    font-family: var(--slate-heading-family);
 }
 
 .second-sec-inner img {
@@ -319,14 +330,12 @@ h6 {
     font-size: var(--slate-font-xsm);
 }
 
-.third-dibba img {
-    width: 100%;
+.third-dibba h3 {
+    font-size: var(--slate-font-md);
 }
 
-.third-dibbas {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+.third-dibba img {
+    width: 100%;
 }
 
 .slate-dark-btn img {
@@ -334,7 +343,8 @@ h6 {
 }
 
 .Mob-View {
-    display: none;
+    display: block;
+    height: 530px;
 }
 
 /* Fourth Section */
@@ -354,6 +364,10 @@ h6 {
     width: 100%;
 }
 
+.fourth-dibba h3 {
+    font-size: var(--slate-font-md);
+}
+
 .fourth-dibba a {
     text-decoration: none;
     color: var(--slate-light-black);
@@ -366,12 +380,21 @@ h6 {
 
 /* fifth section */
 .fifth-section {
-    background-image: url(../public/images/spray\ on\ hair.png);
-    /* background-position: center; */
+    /* background-image: url(../public/images/spray\ on\ hair.png);
+    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     padding: 50px 0 40px 0;
-    margin-top: 100px;
+    margin-top: 100px; */
+}
+
+.fifth-section .sprays {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    z-index: -1;
 }
 
 .fifth-section .container {
@@ -381,8 +404,13 @@ h6 {
 }
 
 .fifth-above-sec h2,
-.fifth-down-sec h6 {
+.fifth-down-sec h3 {
     color: var(--slate-light-color);
+}
+
+.fifth-dibba h3 {
+    font-size: var(--slate-font-md);
+    text-transform: uppercase;
 }
 
 .fifth-section p {
@@ -398,6 +426,7 @@ h6 {
     color: #ffffff;
     display: flex;
     flex-direction: column;
+    margin-bottom: 50px;
 }
 
 /* sixth section */
@@ -413,6 +442,10 @@ h6 {
 
 .six-down-sec .six-right p {
     font-size: var(--slate-font-sm);
+}
+
+.sixth-section h4 {
+    font-size: var(--slate-font-md);
 }
 
 .six-right .first-para {
@@ -454,13 +487,16 @@ h6 {
     font-size: var(--slate-font-sm);
 }
 
+.seven-dibba h3 {
+    font-size: var(--slate-font-md);
+}
 
 .seven-dibba {
     margin-top: 100px;
-    padding: 0 10px;
+    /* padding: 0 10px; */
 }
 
-.seven-dibba h6 {
+.seven-dibba h3 {
     margin-bottom: 40px;
 }
 
@@ -470,7 +506,7 @@ h6 {
 }
 
 .seven-dibba:hover,
-.seven-dibba:hover h6 {
+.seven-dibba:hover h3 {
     color: var(--slate-light-color);
     background-color: var(--slate-light-black);
 }
@@ -482,8 +518,7 @@ h6 {
 
 
 .seventh-first {
-    height: 200px;
-    transform: translateY(66%);
+    transform: translateY(45%);
 }
 
 .seven-dibba p {
@@ -586,6 +621,11 @@ h6 {
         background-color: var(--slate-gray-shade6);
     }
 
+    /* fifth section */
+    .fifth-section {
+        margin-top: 100px;
+    }
+
     /* sixth section */
     .sixth-section {
         margin-top: 50px;
@@ -676,7 +716,7 @@ h6 {
 
     /* fourth section */
     .fourth-dibba {
-        height: 670px;
+        height: 720px;
     }
 
     .fourth-above-sec {
@@ -705,16 +745,13 @@ h6 {
 
     /* fifth section */
     .fifth-section {
-        /* padding: 50px 0 100px 0; */
+        margin-top: 100px;
         background-size: cover;
     }
 
     .fifth-section .container {
         gap: 99px;
     }
-
-    /* .fifth-dibba {
-    } */
 
     /* sixth section */
     .sixth-section {
@@ -754,21 +791,28 @@ h6 {
         font-size: var(--slate-font-lg);
     }
 
+    .seven-dibba {
+        padding: 0;
+    }
+
     .seven-dibba img {
         height: 160px;
     }
 
-    .seven-dibba h6 {
+    .seven-dibba h3 {
         margin-bottom: 35px;
     }
 
+    .seven-dibba p {
+        font-size: var(--slate-font-xsm);
+    }
+
     .seventh-first {
-        height: 260px;
-        transform: translateY(42%);
+        transform: translateY(67%);
     }
 
     .seventh-first p {
-        font-size: var(--slate-font-sm);
+        font-size: var(--slate-font-xsm);
     }
 }
 
@@ -916,25 +960,35 @@ h6 {
         bottom: -20px;
     } */
     /* seven section */
+    .seventh-categories {
+        gap: 10px;
+    }
+
+    .seven-dibba {
+        padding: 0;
+    }
+
     .seven-dibba img {
         height: 150px;
     }
 
     .seventh-first {
-        height: 240px;
-        transform: translateY(44%);
+        transform: translateY(40%);
     }
 
-    .seven-dibba h6 {
-        font-size: var(--slate-font-sm);
+
+    .seven-dibba h3 {
+        font-size: var(--slate-font-xsmm);
         margin-bottom: 30px;
     }
 
-    .seventh-first p,
     .seventh-section p {
-        font-size: var(--slate-font-xsm);
+        font-size: var(--slate-font-xxsm);
     }
 
+    .seventh-first p {
+        font-size: var(--slate-font-xxsm);
+    }
 
 
 }
@@ -1058,8 +1112,7 @@ h6 {
 
     /* Third section */
     .Mob-View {
-        display: block;
-        height: 420px;
+        height: 630px;
     }
 
     .third-section h2 {
@@ -1074,7 +1127,7 @@ h6 {
         width: 100%;
     }
 
-    .third-dibba h6 {
+    .third-dibba h3 {
         font-size: var(--slate-font-sm);
     }
 
@@ -1106,6 +1159,8 @@ h6 {
 
     .on-mob-down {
         bottom: -50px;
+        z-index: 2;
+        margin-bottom: 20px;
     }
 
 
@@ -1125,7 +1180,7 @@ h6 {
         font-size: var(--slate-font-lg);
     }
 
-    .fifth-above-sec h6 {
+    .fifth-above-sec h3 {
         font-size: var(--slate-font-md);
     }
 
@@ -1185,7 +1240,7 @@ h6 {
         height: 84px;
     }
 
-    .seven-dibba h6 {
+    .seven-dibba h3 {
         font-size: var(--slate-font-xsm);
         margin-bottom: 26px;
     }
@@ -1200,7 +1255,7 @@ h6 {
     }
 
     .seven-dibba:hover,
-    .seven-dibba:hover h6 {
+    .seven-dibba:hover h3 {
         color: var(--slate-light-black);
         background-color: var(--slate-body-color);
     }
@@ -1233,14 +1288,14 @@ h6 {
 
     /* third section */
     .Mob-View {
-        height: 380px;
+        height: 600px;
     }
 
     .third-dibba img {
         width: 100%;
     }
 
-    .third-dibba h6 {
+    .third-dibba h3 {
         font-size: var(--slate-font-sm);
     }
 
@@ -1265,5 +1320,9 @@ h6 {
     /* sixth section */
     .watermark h3 {
         font-size: 5rem;
+    }
+
+    .six-main {
+        transform: translate(5%, -100%);
     }
 }
