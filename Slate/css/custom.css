@@ -1232,7 +1232,7 @@ h3 {
 
     /* seventh section */
     .seventh-categories {
-        gap: 10px;
+        gap: 5px;
     }
 
     .seven-dibba img {
@@ -1250,8 +1250,11 @@ h3 {
     }
 
     .seventh-first {
-        height: 260px;
-        transform: translateY(24%);
+        transform: translateY(18%);
+    }
+
+    .seventh-first p {
+        font-size: var(--slate-font-xxsm);
     }
 
     .seven-dibba:hover,
@@ -1324,5 +1327,21 @@ h3 {
 
     .six-main {
         transform: translate(5%, -100%);
+    }
+
+    /* seven section */
+    .seven-dibba img{
+        width: 75px;
+    }
+    .seven-dibba p {
+        font-size: var(--slate-font-xxsm);
+    }
+
+    .seventh-first {
+        transform: translateY(20%);
+    }
+
+    .seventh-first p {
+        font-size: var(--slate-font-xxsm);
     }
 }
