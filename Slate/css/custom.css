@@ -555,7 +555,7 @@ h3 {
 .eight-dibba {
     border: 2px solid var(--slate-light-black);
     padding: 20px;
-    width: 200px
+    height: 205px;
 }
 
 @media screen and (min-width:1200px) {}
