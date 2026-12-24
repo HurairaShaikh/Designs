@@ -533,12 +533,34 @@ h3 {
     font-size: var(--slate-font-sm);
 }
 
+.eight-section::before {
+    content: '';
+    height: 530px;
+    width: 490px;
+    position: absolute;
+    background: linear-gradient(90deg, var(--slate-body-color), transparent);
+    top: 27%;
+    left: 0;
+    z-index: 11111;
+}
+
+.eight-section::after {
+    content: '';
+    height: 530px;
+    width: 490px;
+    position: absolute;
+    background: linear-gradient(270deg, var(--slate-body-color), transparent);
+    top: 27%;
+    right: 0;
+    z-index: 11111;
+}
+
+
 .eight-head-sec {
     display: inline;
     background-color: var(--slate-gray-shade2);
     padding: 10px;
 }
-
 
 .reviews-filter span {
     margin-left: 10px;
@@ -552,10 +574,32 @@ h3 {
     color: var(--slate-light-color);
 }
 
-.eight-dibba {
+.eight-section .eight-dibba {
     border: 2px solid var(--slate-light-black);
     padding: 20px;
-    height: 205px;
+    height: 220px;
+    margin: 20px;
+}
+
+.eight-dibba h3 {
+    font-size: var(--slate-font-md);
+}
+
+.eight-dibba span,
+.eight-dibba p {
+    font-size: var(--slate-font-sm);
+}
+
+.eight-dibba .col-4 img {
+    width: 80px;
+}
+
+.eight-dibba .col-8 {
+    margin: 10px -45px 0 0;
+}
+
+.eight-dibba p {
+    margin-top: 20px;
 }
 
 @media screen and (min-width:1200px) {}
@@ -837,6 +881,13 @@ h3 {
     .seventh-first p {
         font-size: var(--slate-font-xsm);
     }
+
+    /* eight section */
+    .eight-section::after,
+    .eight-section::before {
+        width: 280px;
+    }
+
 }
 
 @media screen and (max-width:961px) {
@@ -891,7 +942,6 @@ h3 {
     .hero-left-side span,
     .hero-left-side p {
         font-size: var(--slate-font-xsm);
-        /* font-weight: 100; */
     }
 
     /* second section */
@@ -939,11 +989,6 @@ h3 {
     .fifth-section .container {
         gap: 99px;
     }
-
-    /* 
-    .fifth-dibba {
-        transform: translateY(20%);
-    } */
 
     /* sixth section */
     .sixth-section {
@@ -1014,6 +1059,7 @@ h3 {
         font-size: var(--slate-font-xxsm);
     }
 
+    /* eight section */
 
 }
 
@@ -1288,6 +1334,27 @@ h3 {
         background-color: var(--slate-body-color);
     }
 
+    /* eight section */
+    .eight-section-upper h2 {
+        font-size: var(--slate-font-lg);
+    }
+
+    .eight-dibba h3 {
+        font-size: var(--slate-font-sm);
+    }
+
+    .eight-section p {
+        font-size: var(--slate-font-xsm);
+    }
+
+    .reviews-filter {
+        line-height: 3;
+    }
+
+    .eight-section::before,
+    .eight-section::after {
+        display: none;
+    }
 }
 
 @media screen and (max-width:400px) {

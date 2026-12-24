@@ -105,20 +105,26 @@ var mySwiperFifthSec = new Swiper('.mySwiperFifthSec', {
 
 var mySwiperEightFirstSec = new Swiper('.mySwiperEightFirst', {
     breakpoints: {
+        0: { slidesPerView: 1, spaceBetween: 10 },
         576: { slidesPerView: 1, spaceBetween: 10 },
-        768: { slidesPerView: 1.6, spaceBetween: 10 },
+        768: { slidesPerView: 2, spaceBetween: 10 },
         1032: { slidesPerView: 2, spaceBetween: 10, },
-        1200: { slidesPerView: 4, spaceBetween: 10, }
+        1200: { slidesPerView: 4, spaceBetween: 15, }
     },
+    autoplay: true,
+
 });
 
 var mySwiperEightSecondSec = new Swiper('.mySwiperEightSecond', {
     breakpoints: {
+        0: { slidesPerView: 1, spaceBetween: 10 },
         576: { slidesPerView: 1, spaceBetween: 10 },
-        768: { slidesPerView: 1.6, spaceBetween: 10 },
+        768: { slidesPerView: 2, spaceBetween: 10 },
         1032: { slidesPerView: 2, spaceBetween: 10, },
-        1200: { slidesPerView: 3, spaceBetween: 20, }
+        1200: { slidesPerView: 4, spaceBetween: 15, }
     },
+    autoplay: true,
+
 });
 
 let changeMobColor = document.getElementsByClassName("web-banners");
