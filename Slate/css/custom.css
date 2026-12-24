@@ -612,13 +612,71 @@ h3 {
 }
 
 /* footer section */
+
 .foot-web {
     position: absolute;
     width: 100%;
+    height: 100%;
+    z-index: -2;
 }
 
 .foot-mob {
     display: none;
+}
+
+.foot-left-sec {
+    margin-top: 100px;
+    background-color: var(--slate-light-color);
+    padding: 25px 25px;
+}
+
+.foot-left-sec span {
+    font-family: var(--slate-heading-family);
+}
+
+.foot-left-sec p {
+    font-size: var(--slate-font-sm);
+}
+
+.foot-left-sec input[type="email"] {
+    margin-bottom: 30px;
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: var(--slate-br-1);
+
+}
+
+/* .foot-left-sec input[type="email"]:focus {
+    outline: none;
+    box-shadow: none;
+} */
+
+.foot-left-sec a {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.foot-lower-sec {
+    background-color: var(--slate-light-black);
+    color: var(--slate-light-color);
+}
+
+.foot-left-lower {
+    margin-top: 50px;
+}
+
+.foot-right-lower {
+    margin-top: 50px;
+}
+
+.foot-left-lower p,
+.foot-right-lower p {
+    font-size: var(--slate-font-sm);
+}
+.foot-right-lower{
+    display: flex;
+    justify-content: center;
 }
 
 @media screen and (min-width:1200px) {}
@@ -1376,6 +1434,11 @@ h3 {
     }
 
     /* footer  */
+
+    footer {
+        margin-top: 300px;
+    }
+
     .foot-web {
         display: none;
     }
@@ -1384,6 +1447,25 @@ h3 {
         display: block;
         position: absolute;
         width: 100%;
+        z-index: -2;
+    }
+
+    .foot-left-sec {
+        margin-top: -250px;
+        padding: 25px 25px;
+    }
+
+    .foot-left-sec h2 {
+        font-size: var(--slate-font-lg);
+    }
+
+    .foot-left-sec span,
+    .foot-left-sec a {
+        font-size: var(--slate-font-sm);
+    }
+
+    .foot-left-sec p {
+        font-size: var(--slate-font-xsm);
     }
 }
 
@@ -1472,6 +1554,14 @@ h3 {
     .eight-head-sec {
         padding: 7px;
     }
+
+    .foot-left-sec input[type="email"]::placeholder {
+        font-size: var(--slate-font-xsm);
+    }
+
+    .foot-left-sec input[type="email"] {
+        margin-bottom: 15px;
+    }
 }
 
 @media screen and (max-width:321px) {
@@ -1522,5 +1612,9 @@ h3 {
 
     .seventh-first {
         transform: translateY(14%);
+    }
+
+    .foot-left-sec {
+        margin-top: -285px;
     }
 }
