@@ -41,7 +41,7 @@ var swiperMob = new Swiper('.mySwiperMob', {
 var swiperMobCards2 = new Swiper('.mySwiperCards2', {
     // effect:"cards",
     breakpoints: {
-        576: { slidesPerView: 1, spaceBetween:20, },
+        576: { slidesPerView: 1, spaceBetween: 20, },
         768: { slidesPerView: 1.6, spaceBetween: 10 },
         1032: { slidesPerView: 2, spaceBetween: 10 },
         1200: { slidesPerView: 3, spaceBetween: 10, }
@@ -100,15 +100,27 @@ var mySwiperFifthSec = new Swiper('.mySwiperFifthSec', {
     },
 });
 
+
+// Eight section
+
+var mySwiperEightFirstSec = new Swiper('.mySwiperEightFirst', {
+    breakpoints: {
+        576: { slidesPerView: 1, spaceBetween: 10 },
+        768: { slidesPerView: 1.6, spaceBetween: 10 },
+        1032: { slidesPerView: 2, spaceBetween: 10, },
+        1200: { slidesPerView: 4, spaceBetween: 10, }
+    },
+});
+
+var mySwiperEightSecondSec = new Swiper('.mySwiperEightSecond', {
+    breakpoints: {
+        576: { slidesPerView: 1, spaceBetween: 10 },
+        768: { slidesPerView: 1.6, spaceBetween: 10 },
+        1032: { slidesPerView: 2, spaceBetween: 10, },
+        1200: { slidesPerView: 3, spaceBetween: 10, }
+    },
+});
+
 let changeMobColor = document.getElementsByClassName("web-banners");
 let changeWebColor = document.getElementsByClassName("mob-banners-sli");
 
-
-
-
-// let arr = [1,2,3,4,5];
-// let result =[];
-// for(let i = arr.length-1; i>=0; i--){
-//     result.push(arr[i]);
-// }
-// console.log(result);
