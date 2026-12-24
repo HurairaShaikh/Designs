@@ -602,6 +602,25 @@ h3 {
     margin-top: 20px;
 }
 
+/* nine section */
+.ninth-dibba span {
+    font-family: var(--slate-heading-family);
+}
+
+.ninth-dibba p {
+    font-size: var(--slate-font-sm);
+}
+
+/* footer section */
+.foot-web {
+    position: absolute;
+    width: 100%;
+}
+
+.foot-mob {
+    display: none;
+}
+
 @media screen and (min-width:1200px) {}
 
 @media screen and (max-width:1199px) {
@@ -1355,6 +1374,17 @@ h3 {
     .eight-section::after {
         display: none;
     }
+
+    /* footer  */
+    .foot-web {
+        display: none;
+    }
+
+    .foot-mob {
+        display: block;
+        position: absolute;
+        width: 100%;
+    }
 }
 
 @media screen and (max-width:400px) {
@@ -1437,6 +1467,10 @@ h3 {
 
     .seventh-first p {
         font-size: var(--slate-font-xxsm);
+    }
+
+    .eight-head-sec {
+        padding: 7px;
     }
 }
 

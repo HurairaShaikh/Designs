@@ -127,6 +127,19 @@ var mySwiperEightSecondSec = new Swiper('.mySwiperEightSecond', {
 
 });
 
+// Nine SEction
+var mySwiperNineSec = new Swiper('.mySwiperNinth', {
+    breakpoints: {
+        0: { slidesPerView: 1, spaceBetween: 10 },
+        576: { slidesPerView: 2, spaceBetween: 10 },
+        768: { slidesPerView: 2, spaceBetween: 10 },
+        1032: { slidesPerView: 4, spaceBetween: 10, },
+        1200: { slidesPerView: 4, spaceBetween: 15, }
+    },
+    autoplay: true,
+    loop:true
+});
+
 let changeMobColor = document.getElementsByClassName("web-banners");
 let changeWebColor = document.getElementsByClassName("mob-banners-sli");
 
