@@ -78,7 +78,8 @@ body {
     background-color: var(--slate-body-color);
     font-family: var(--slate-body-family);
     overflow-x: hidden;
-    height: 100%;
+    /* height: 100%; */
+    width: 100%;
 }
 
 h1,
@@ -682,6 +683,29 @@ h3 {
     font-family: var(--slate-heading-family);
 }
 
+.socials-links {
+    display: flex;
+    justify-content: space-between;
+}
+
+.socials-links span {
+    font-size: var(--slate-font-md);
+    font-family: var(--slate-heading-family);
+}
+
+.medias a {
+    width: 30px;
+    height: 30px;
+    text-decoration: none;
+    background-color: var(--slate-little-dark-color);
+    /* padding: 10px; */
+    border-radius: 50%;
+    margin-left: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 @media screen and (min-width:1200px) {}
 
 @media screen and (max-width:1199px) {
@@ -689,7 +713,7 @@ h3 {
     html,
     body {
         width: 100%;
-        overflow: hidden;
+        overflow-x: hidden;
     }
 
     .slate-logo img {
@@ -1054,10 +1078,12 @@ h3 {
     .watermark h3 {
         font-size: 11rem;
     }
-    .six-down-sec .benefits{
+
+    .six-down-sec .benefits {
         align-items: flex-start;
         font-size: var(--slate-font-xsm);
     }
+
     .six-right .first-para {
         margin-top: 0px;
     }
@@ -1089,7 +1115,10 @@ h3 {
     }
 
     /* eight section */
-
+    /* footer */
+    .foot-right-lower {
+        flex-direction: column;
+    }
 }
 
 @media screen and (max-width:767px) {
@@ -1341,10 +1370,6 @@ h3 {
 
     /* footer  */
 
-    footer {
-        margin-top: 300px;
-    }
-
     .foot-web {
         display: none;
     }
@@ -1353,14 +1378,17 @@ h3 {
         display: block;
         position: absolute;
         width: 100%;
-        height: 300px;
+        height: 100%;
         z-index: -2;
     }
 
     .foot-left-sec {
-        margin-top: -250px;
+        /* margin-top: 20px; */
         padding: 25px 25px;
-        margin-bottom: 175px;
+        /* margin-bottom: 175px;
+        margin-left: 10px;
+        margin-right: 10px; */
+        margin: 20px 20px 175px 20px;
     }
 
     .foot-left-sec h2 {
@@ -1374,6 +1402,10 @@ h3 {
 
     .foot-left-sec p {
         font-size: var(--slate-font-xsm);
+    }
+
+    .socials-links {
+        flex-direction: column;
     }
 }
 
@@ -1503,6 +1535,7 @@ h3 {
     }
 
     .foot-left-sec {
-        margin-top: -285px;
+        margin: 20px 15px 175px 15px;
     }
+
 }
