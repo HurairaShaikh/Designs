@@ -658,6 +658,16 @@ h3 {
     color: var(--slate-light-color);
 }
 
+.shops a,
+.customer-cares a,
+.contacts a {
+    text-decoration: none;
+    color: var(--slate-light-color);
+    display: block;
+    font-size: var(--slate-font-sm);
+    margin: 10px 0;
+}
+
 .foot-left-lower {
     margin-top: 50px;
 }
@@ -704,6 +714,22 @@ h3 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+.copy-rights {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--slate-font-sm);
+}
+
+.terms {
+    display: flex;
+    gap: 20px;
+}
+
+.terms a {
+    text-decoration: none;
+    color: var(--slate-light-color);
 }
 
 @media screen and (min-width:1200px) {}
@@ -989,7 +1015,7 @@ h3 {
     }
 
     .mob-nav .navbar-toggler-icon {
-        background-image: url(../public/images/dropdown.png);
+        background-image: url(../public/images/dropdown.webp);
     }
 
     .mob-nav .navbar-toggler {
@@ -1142,7 +1168,7 @@ h3 {
     }
 
     .mob-nav .navbar-toggler-icon {
-        background-image: url(../public/images/dropdown.png);
+        background-image: url(../public/images/dropdown.webp);
     }
 
     .mob-nav .navbar-toggler {
@@ -1383,11 +1409,7 @@ h3 {
     }
 
     .foot-left-sec {
-        /* margin-top: 20px; */
         padding: 25px 25px;
-        /* margin-bottom: 175px;
-        margin-left: 10px;
-        margin-right: 10px; */
         margin: 20px 20px 175px 20px;
     }
 
@@ -1406,7 +1428,22 @@ h3 {
 
     .socials-links {
         flex-direction: column;
+        align-items: flex-start;
     }
+
+    .medias a {
+        margin-top: 10px;
+    }
+
+    .copy-rights
+    {
+        font-size: var(--slate-font-xsm);
+        flex-direction: column-reverse;
+    }
+    .terms{
+        margin-bottom: 20px;
+        font-size: var(--slate-font-xsm);
+    } 
 }
 
 @media screen and (max-width:400px) {
@@ -1536,6 +1573,10 @@ h3 {
 
     .foot-left-sec {
         margin: 20px 15px 175px 15px;
+    }
+    .terms {
+        gap: 16px;
+        font-size: var(--slate-font-xxsm);
     }
 
 }
