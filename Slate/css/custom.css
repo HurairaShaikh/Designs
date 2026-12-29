@@ -933,7 +933,10 @@ h3 {
         width: 24px;
         background-color: var(--slate-gray-shade6);
     }
-
+    /* fifth section */
+    .fifth-section::after,.fifth-section::before{
+        z-index: -2;
+    }
     /* sixth section */
     .sixth-section {
         margin-top: 50px;

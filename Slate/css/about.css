@@ -1,0 +1,133 @@
+@import "./custom.css";
+
+/* header */
+#web-flag {
+    border: 2px solid var(--slate-light-black);
+    border-radius: 50%;
+}
+
+.nav-bar a,
+.nav-bar select {
+    color: var(--slate-light-black) !important;
+}
+
+/*About Hero Section */
+.about-mob-banner {
+    display: none;
+}
+
+.about-web-banner {
+    margin-top: 65px;
+    width: 100%;
+}
+
+.hero-content {
+    color: var(--slate-light-color);
+    position: absolute;
+    top: 30%;
+    left: 70px;
+}
+
+.hero-content h1 {
+    font-size: var(--slate-font-h1);
+}
+
+.hero-content p {
+    font-size: var(--slate-font-sm);
+}
+
+/* responsive */
+@media screen and (max-width:961px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .mob-nav .navbar-toggler-icon {
+        background-image: url(../public/images/black\ dropdown.webp) !important;
+    }
+
+    .about-web-banner {
+        margin-top: 27px;
+    }
+
+    .hero-content {
+        top: 35%;
+        left: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: var(--slate-font-h2);
+    }
+
+    .hero-content p {
+        font-size: var(--slate-font-xsm);
+    }
+}
+
+@media screen and (max-width:767px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .about-web-banner {
+        display: none;
+    }
+
+    .about-mob-banner {
+        display: block;
+        width: 100%;
+        height: 500px;
+    }
+
+    .hero-content {
+        top: 22%;
+        left: 29px;
+    }
+
+}
+
+@media screen and (max-width:400px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .hero-content {
+        top: 22%;
+        left: 24px;
+    }
+
+    .hero-content p {
+        font-size: var(--slate-font-ssm);
+    }
+}
+
+@media screen and (max-width:321px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .hero-content {
+        top: 22%;
+        left: 25px;
+    }
+
+    .hero-content h1{
+        font-size: var(--slate-font-lg);
+    }
+
+    .hero-content p {
+        font-size: var(--slate-font-xxsm);
+    }
+}

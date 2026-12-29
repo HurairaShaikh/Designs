@@ -13,8 +13,143 @@
 </head>
 
 <body>
+    <header>
+         <section class="head-section">
+            <div class="container text-center">
+                <p class="announce-text">Complimentary shipping on orders over $60.</p>
+            </div>
+        </section>
+        <section class="">
+            <div class="container-fluid navigation-section  position-relative">
+                <div class="nav-bar web-nav">
+                    <select id="product">
+                        <option value="Shop All">Shop All</option>
+                    </select>
+                    <a href="#" aria-label="Slate Products">Find your Product</a>
+                    <a href="./about.html" aria-label="Info about Slate">About Slate</a>
+                </div>
+
+                <!-- Mobile NavBAr -->
+                <nav class="navbar mob-nav">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar"
+                            aria-labelledby="offcanvasNavbarLabel">
+                            <div class="offcanvas-header">
+                                <div class="slate-logo">
+                                    <picture>
+                                        <img src="./public/images/blacklogo.webp" alt="Slate Logo">
+                                    </picture>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="offcanvas-body">
+                                <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                                    <li class="nav-item">
+                                        <a href="./index.html" class="nav-link active" aria-current="page"
+                                            aria-label="Slate HomePage">Home</a>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false"
+                                            aria-label="Slate Product Page">
+                                            Shop All
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#" aria-label="Slate Shop">Action</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href="#" aria-label="Slate shop">Another
+                                                    action</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item" href="#" aria-label="Slate Shop">Something else
+                                                    here</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#" aria-label="Slate Products">Find You Product</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="./about.html" class="nav-link"  aria-label="Info about Slate">About Slate</a>
+                                    </li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="slate-logo">
+                    <Picture>
+                        <img src="./public/images/blacklogo.webp" alt="Slate Logo">
+                    </Picture>
+                </div>
+                <div class="menus">
+                    <a href="#" aria-label="Slate Languages">
+                        <picture>
+                            <img id="web-flag" src="./public/images/usa.webp" alt="USA flag">
+                        </picture>
+
+                    </a>
+                    <a href="#" aria-label="Slate Search Product">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11.5" cy="11.5" r="9.5" stroke-width="1.5" stroke="#161515" />
+                            <path d="M18.5 18.5L22 22" stroke-width="1.5" stroke-linecap="round" stroke="#161515" />
+                        </svg>
+
+                    </a>
+                    <a href="#" aria-label="Slate Login/Signup">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="6" r="4" stroke-width="1.5" stroke="#161515" />
+                            <ellipse cx="12" cy="17" rx="7" ry="4" stroke-width="1.5" stroke="#161515" />
+                        </svg>
+
+                    </a>
+                    <a href="#" aria-label="Slate Cart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M2 3L2.26491 3.0883C3.58495 3.52832 4.24497 3.74832 4.62248 4.2721C5 4.79587 5 5.49159 5 6.88304V9.5C5 12.3284 5 13.7426 5.87868 14.6213C6.75736 15.5 8.17157 15.5 11 15.5H19"
+                                stroke-width="1.5" stroke-linecap="round" stroke="#161515" />
+                            <path
+                                d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z"
+                                stroke-width="1.5" stroke="#161515" />
+                            <path
+                                d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z"
+                                stroke-width="1.5" stroke="#161515" />
+                            <path
+                                d="M5 6H16.4504C18.5054 6 19.5328 6 19.9775 6.67426C20.4221 7.34853 20.0173 8.29294 19.2078 10.1818L18.7792 11.1818C18.4013 12.0636 18.2123 12.5045 17.8366 12.7523C17.4609 13 16.9812 13 16.0218 13H5"
+                                stroke-width="1.5" stroke="#161515" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- hero-section -->
+    <section>
+        <div class="container-fluid about-hero position-relative">
+            <picture >
+                <img class="about-web-banner" src="./public/images/about banner.webp" alt="AboutPage Slate Banner">
+            </picture>
+            <picture>
+                <img class="about-mob-banner" src="./public/images/about mob banner.webp" alt="AboutPage Slate Banner">
+            </picture>
+            <div class="hero-content">
+                <h1>ABOUT SLATE</h1>
+                <p>Discover the story behind SLATE, our passion for<br class="d-none d-sm-block"> effortless grooming, and our commitment to<br class="d-none d-sm-block"> helping you own your style with confidence.</p>
+            </div>
+        </div>
+    </section>
+
  <!-- fifth section -->
-    <section class="mt-5 fifth-section position-relative">
+    <section class="fifth-section position-relative">
         <div class="container seventh-section">
             <div class="seven-headings text-center">
                 <h2>Why Slate</h2>
