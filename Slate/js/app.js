@@ -29,7 +29,6 @@ var swiperMob = new Swiper('.mySwiperMob', {
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
     },
-    loop: true,
     pagination: {
         el: '.swiper-pagination',
         clickable: true,
@@ -140,6 +139,20 @@ var mySwiperNineSec = new Swiper('.mySwiperNinth', {
     loop:true
 });
 
+// ====
+// ==== About Section
+var mySwiperAboutThird = new Swiper('.mySwiperThird', {
+    // effect: "fade",
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+        dynamicBullets: true,
+    },
+    slidesPerView:1,
+    spaceBetween:30,
+    // autoplay: true,
+    loop:true
+});
 let changeMobColor = document.getElementsByClassName("web-banners");
 let changeWebColor = document.getElementsByClassName("mob-banners-sli");
 
