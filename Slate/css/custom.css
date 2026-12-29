@@ -1329,7 +1329,9 @@ h3 {
     .sixth-section {
         margin-top: 50px;
     }
-
+    .sixth-section h2{
+        font-size: var(--slate-font-lg);
+    }
     .six-down-sec .six-right p {
         font-size: var(--slate-font-xsm);
     }
@@ -1367,7 +1369,11 @@ h3 {
     .seventh-categories {
         gap: 8px;
     }
-
+    
+    .seventh-section h2{
+        font-size: var(--slate-font-lg);
+    }
+    
     .seventh-first {
         margin-top: 89px;
     }

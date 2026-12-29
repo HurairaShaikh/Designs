@@ -63,6 +63,9 @@
 }
 
 /* 3 section */
+.about-third-section span{
+    font-family: var(--slate-heading-family);
+}
 .back-image-sec {
     background-image: url(../public/images/about\ ellipse.webp);
     background-size: cover;
@@ -102,7 +105,6 @@
 .about-third-right .swiper-pagination {
     position: absolute;
     bottom: 0px;
-    ;
     z-index: 11111;
 }
 
@@ -185,7 +187,7 @@
     .back-image-sec {
         width: 400px;
         height: 400px;
-        transform: translate(110px,21px);
+        transform: translate(110px, 21px);
     }
 
     .about-third-dibba img {
@@ -206,6 +208,10 @@
         height: 93px;
         bottom: -73px;
         z-index: 11;
+    }
+
+    .sixth-section {
+        margin-top: 70px !important;
     }
 }
 
@@ -257,6 +263,39 @@
         margin-left: 30px;
     }
 
+    /* 3 section */
+    .back-image-sec {
+        width: 350px;
+        height: 350px;
+        transform: translate(-19px, 28px);
+    }
+
+    .about-third-dibba img {
+        margin-left: 28px;
+        margin-top: 10px;
+        width: 300px;
+    }
+
+    .about-third-right .rock-back {
+        width: 350px;
+        height: 176px;
+        bottom: -55px;
+        right: -9px;
+    }
+
+    .about-third-right::before {
+        width: 572px;
+        height: 93px;
+        bottom: -73px;
+        z-index: 11;
+    }
+    .about-third-section h2{
+        font-size: var(--slate-font-lg);
+    }
+    /* 4 section */
+    .sixth-section h2 {
+        font-size: var(--slate-font-lg);
+    }
 }
 
 @media screen and (max-width:400px) {
@@ -283,6 +322,33 @@
 
     .sec-dibba p {
         font-size: var(--slate-font-xsm);
+    }
+
+    /* 3 section */
+    .back-image-sec {
+        width: 300px;
+        height: 300px;
+        transform: translate(-24px, 28px);
+    }
+
+    .about-third-dibba img {
+        margin-left: 39px;
+        margin-top: 10px;
+        width: 229px;
+    }
+
+    .about-third-right .rock-back {
+        width: 310px;
+        height: 176px;
+        bottom: -55px;
+        right: -9px;
+    }
+
+    .about-third-right::before {
+        width: 572px;
+        height: 93px;
+        bottom: -73px;
+        z-index: 11;
     }
 }
 
@@ -314,5 +380,10 @@
 
     .sec-dibba svg {
         width: 25px;
+    }
+
+    /* 3 section */
+    .back-image-sec {
+        transform: translate(-49px, 28px);
     }
 }
