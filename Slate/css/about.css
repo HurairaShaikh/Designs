@@ -219,6 +219,10 @@ p {
     line-height: 120%;
 }
 
+.mob-for {
+    display: none;
+}
+
 .func1,
 .func2,
 .func3,
@@ -259,6 +263,45 @@ p {
 }
 
 /* responsive */
+@media screen and (max-width:1441px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* 7 section */
+    .func1 {
+        top: 44%;
+        left: 18%;
+    }
+
+    .func2 {
+        top: 30%;
+        right: 20%;
+    }
+
+    .func4 {
+        bottom: 4%;
+        left: 18%;
+    }
+
+    .func5 {
+        right: 19%;
+        bottom: 14%;
+    }
+
+    .func3 {
+        top: 0;
+        left: 33%;
+    }
+
+    .func3 img {
+        width: 473px;
+    }
+}
+
 @media screen and (max-width:1032px) {
 
     html,
@@ -327,6 +370,36 @@ p {
         height: 70px;
         bottom: -44px;
         left: -10px;
+    }
+
+    /* 7 section */
+    .func1 {
+        top: 48%;
+        left: 4%;
+    }
+
+    .func2 {
+        top: 33%;
+        right: 8%;
+    }
+
+    .func4 {
+        bottom: -7%;
+        left: 4%;
+    }
+
+    .func5 {
+        right: 8%;
+        bottom: 5%;
+    }
+
+    .func3 {
+        top: 0;
+        left: 25%;
+    }
+
+    .func3 img {
+        width: 473px;
     }
 }
 
@@ -412,6 +485,40 @@ p {
 
     .features {
         left: 34px;
+    }
+
+    /* 7 section */
+    .func span {
+        font-size: var(--slate-font-ssm);
+    }
+
+    .func1 {
+        top: 63%;
+        left: 3%;
+    }
+
+    .func2 {
+        top: 52%;
+        right: 0%;
+    }
+
+    .func4 {
+        bottom: -11%;
+        left: 3%;
+    }
+
+    .func5 {
+        right: -1%;
+        bottom: -2%;
+    }
+
+    .func3 {
+        top: 33%;
+        left: 27%;
+    }
+
+    .func3 img {
+        width: 322px;
     }
 }
 
@@ -511,6 +618,67 @@ p {
     .features {
         display: none;
     }
+
+    /* 7 section */
+    .web-for {
+        display: none;
+    }
+
+    .mob-for {
+        display: block;
+    }
+
+    .func p {
+        font-size: var(--slate-font-xsm);
+        margin-bottom: 0;
+    }
+
+    .func span {
+        font-size: var(--slate-font-eight);
+    }
+
+    .func1,
+    .func2,
+    .func3,
+    .func4,
+    .func5 {
+        line-height: 0.9;
+        width: 122px;
+    }
+
+    .func1 {
+        top: 39%;
+        left: 3%;
+    }
+
+    .func2 {
+        top: 39%;
+        right: 4%;
+    }
+
+    .func2 {
+        width: 140px;
+    }
+
+    .func4 {
+        bottom: -8%;
+        left: 3%;
+    }
+
+    .func5 {
+        right: 5%;
+        bottom: -1%;
+    }
+
+    .func3 {
+        top: 37%;
+        left: 26%;
+    }
+
+    .func3 img {
+        width: 200px;
+        height: 393px;
+    }
 }
 
 @media screen and (max-width:400px) {
@@ -569,6 +737,49 @@ p {
     /* 5 section */
     .about-mob-5 {
         width: 351px;
+    }
+    /* 7 section */
+    .func1,
+    .func2,
+    .func3,
+    .func4,
+    .func5 {
+        line-height: 0.9;
+        width: 122px;
+    }
+
+    .func1 {
+        top: 39%;
+        left: 3%;
+    }
+
+    .func2 {
+        top: 39%;
+        right: 4%;
+    }
+
+    .func2 {
+        width: 140px;
+    }
+
+    .func4 {
+        bottom: -8%;
+        left: 3%;
+    }
+
+    .func5 {
+        right: 5%;
+        bottom: -1%;
+    }
+
+    .func3 {
+        top: 37%;
+        left: 26%;
+    }
+
+    .func3 img {
+        width: 200px;
+        height: 393px;
     }
 }
 
