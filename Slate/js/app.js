@@ -163,9 +163,8 @@ filterStyle.forEach(element => {
         e.preventDefault();
         element.style.backgroundColor = '#161313';
         element.style.color = '#ffffff';
-        const selected = element.dataset.category;
         showSliders.forEach(slides => {
-            if (selected === "All" || selected === slides.dataset.category) {
+            if (element.dataset.category === "All" || element.dataset.category === slides.dataset.category) {
                 slides.classList.remove("hide");
                 slides.classList.add("show");
             }
