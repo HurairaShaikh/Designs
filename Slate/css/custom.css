@@ -558,14 +558,24 @@ h3 {
     padding: 10px;
 }
 
-.reviews-filter span {
+.reviews-filter a {
     margin-left: 10px;
     background-color: var(--slate-gray-shade2);
     padding: 10px 30px;
     text-transform: uppercase;
+    color: var(--slate-light-black);
+    text-decoration: none;
 }
 
-.reviews-filter span:hover {
+.eight-dibba.hide {
+    display: none;
+}
+
+.eight-dibba.show {
+    display: block;
+}
+
+.reviews-filter a:hover {
     background-color: var(--slate-light-black);
     color: var(--slate-light-color);
 }
@@ -934,10 +944,13 @@ h3 {
         width: 24px;
         background-color: var(--slate-gray-shade6);
     }
+
     /* fifth section */
-    .fifth-section::after,.fifth-section::before{
+    .fifth-section::after,
+    .fifth-section::before {
         z-index: -2;
     }
+
     /* sixth section */
     .sixth-section {
         margin-top: 50px;
@@ -1329,9 +1342,11 @@ h3 {
     .sixth-section {
         margin-top: 50px;
     }
-    .sixth-section h2{
+
+    .sixth-section h2 {
         font-size: var(--slate-font-lg);
     }
+
     .six-down-sec .six-right p {
         font-size: var(--slate-font-xsm);
     }
@@ -1369,11 +1384,11 @@ h3 {
     .seventh-categories {
         gap: 8px;
     }
-    
-    .seventh-section h2{
+
+    .seventh-section h2 {
         font-size: var(--slate-font-lg);
     }
-    
+
     .seventh-first {
         margin-top: 89px;
     }
@@ -1445,15 +1460,15 @@ h3 {
         margin-top: 10px;
     }
 
-    .copy-rights
-    {
+    .copy-rights {
         font-size: var(--slate-font-xsm);
         flex-direction: column-reverse;
     }
-    .terms{
+
+    .terms {
         margin-bottom: 20px;
         font-size: var(--slate-font-xsm);
-    } 
+    }
 }
 
 @media screen and (max-width:400px) {
@@ -1584,6 +1599,7 @@ h3 {
     .foot-left-sec {
         margin: 20px 15px 175px 15px;
     }
+
     .terms {
         gap: 16px;
         font-size: var(--slate-font-xxsm);

@@ -136,7 +136,7 @@ var mySwiperNineSec = new Swiper('.mySwiperNinth', {
         1200: { slidesPerView: 4, spaceBetween: 15, }
     },
     autoplay: true,
-    loop:true
+    loop: true
 });
 
 // ====
@@ -148,11 +148,32 @@ var mySwiperAboutThird = new Swiper('.mySwiperThird', {
         clickable: true,
         dynamicBullets: true,
     },
-    slidesPerView:1,
-    spaceBetween:30,
+    slidesPerView: 1,
+    spaceBetween: 30,
     // autoplay: true,
-    loop:true
+    loop: true
 });
 let changeMobColor = document.getElementsByClassName("web-banners");
 let changeWebColor = document.getElementsByClassName("mob-banners-sli");
 
+let filterStyle = document.querySelectorAll(".filters");
+let showSliders = document.querySelectorAll(".eight-dibba");
+filterStyle.forEach(element => {
+    element.addEventListener('click', (e) => {
+        e.preventDefault();
+        element.style.backgroundColor = '#161313';
+        element.style.color = '#ffffff';
+        const selected = element.dataset.category;
+        showSliders.forEach(slides => {
+            if (selected === "All" || selected === slides.dataset.category) {
+                slides.classList.remove("hide");
+                slides.classList.add("show");
+            }
+            else {
+                slides.classList.remove("show");
+                slides.classList.add("hide");
+            }
+        });
+        // else if(selected === )
+    });
+});
