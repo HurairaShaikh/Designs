@@ -165,6 +165,10 @@ p {
     font-size: var(--slate-font-sm);
 }
 
+.sea-three-mob {
+    display: none;
+}
+
 /* Responsive */
 @media screen and (min-width:1441px) {
 
@@ -244,11 +248,25 @@ p {
         overflow-x: hidden;
     }
 
-    .sea-second-section h2 {
+    .sea-second-section h2,
+    .sea-three-section h2 {
         font-size: var(--slate-font-lg);
     }
 
     .sea-second-section svg {
         width: 40px;
+    }
+
+    .sea-three-mob {
+        display: block;
+    }
+
+    .sea-three-btns a {
+        display: block;
+        width: 100% !important;
+    }
+
+    .sea-three-web {
+        display: none;
     }
 }
