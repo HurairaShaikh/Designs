@@ -1,48 +1,5 @@
 @import "./custom.css";
 
-:root {
-    /* font families */
-    --slate-heading-family: "Tactic-Bold";
-    --slate-body-family: "Tactic-Regular";
-    --slate-third-family: "Tactic-Medium";
-
-    /* font sizes */
-    --slate-font-h1: 56px;
-    --slate-font-h2: 36px;
-    --slate-font-lg: 32px;
-    --slate-font-md: 16px;
-    --slate-font-sm: 14px;
-    --slate-font-xsmm: 13px;
-    --slate-font-xsm: 12px;
-    --slate-font-ssm: 10px;
-    --slate-font-xxsm: 9px;
-    --slate-font-eight: 8px;
-
-    /* colors */
-    --slate-light-black: #161515;
-    --slate-light-color: #ffffff;
-    --slate-dark-color: #000000;
-    --slate-little-dark-color: #333030;
-    --slate-dark-white: #FAFAFA;
-    --slate-body-color: #E6E6E6;
-    --slate-gray-shade1: #EDEDED;
-    --slate-gray-shade2: #D9DADA;
-    --slate-gray-shade3: #C7C7C7;
-    --slate-gray-shade4: #D9D9D9;
-    --slate-gray-shade5: #9DA1A1;
-    --slate-gray-shade6: #505050;
-    --slate-gray-shade7: #b4b4b4;
-    --slate-gray-shade8: #AFAFAF;
-    --slate-watermark-color: #CFCFCF;
-    --slate-placeholder-color: #AEAEAE;
-
-    /* border-radius */
-    --slate-br-full: 50%;
-    --slate-br-1: 6px;
-    --slate-br-2: 16px;
-    --slate-br-3: 26px;
-}
-
 p {
     font-size: var(--slate-font-sm);
 }
