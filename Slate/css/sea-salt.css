@@ -1,0 +1,66 @@
+/* header */
+#web-flag {
+    border: 2px solid var(--slate-light-black);
+    border-radius: 50%;
+}
+
+.nav-bar a,
+.nav-bar select {
+    color: var(--slate-light-black) !important;
+}
+
+.navigation-section .dropdown button {
+    color: var(--slate-light-black) !important;
+}
+
+.navigation-section .dropdown-menu {
+    background-color: var(--slate-body-color) !important;
+}
+
+/* Responsive */
+@media screen and (min-width:1441px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+}
+@media screen and (max-width:1440px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+}
+@media screen and (max-width:1024px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+}
+
+@media screen and (max-width:768px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .mob-nav .navbar-toggler-icon {
+        background-image: url(../public/images/black\ dropdown.webp) !important;
+    }
+}
+
+@media screen and (max-width:576px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+}

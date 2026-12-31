@@ -150,7 +150,7 @@ var mySwiperAboutThird = new Swiper('.mySwiperThird', {
     },
     slidesPerView: 1,
     spaceBetween: 30,
-    // autoplay: true,
+
     loop: true
 });
 let changeMobColor = document.getElementsByClassName("web-banners");

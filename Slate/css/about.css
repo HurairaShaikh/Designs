@@ -58,6 +58,14 @@ p {
     color: var(--slate-light-black) !important;
 }
 
+.navigation-section .dropdown button {
+    color: var(--slate-light-black) !important;
+}
+
+.navigation-section .dropdown-menu {
+    background-color: var(--slate-body-color) !important;
+}
+
 /*About Hero Section */
 .about-mob-banner {
     display: none;
@@ -772,13 +780,13 @@ p {
     }
 
     .func1 {
-        top: 47%;
+        top: 50%;
         left: 3%;
     }
 
     .func2 {
-        top: 38%;
-        right: 4%;
+        top: 43%;
+        right: 2%;
     }
 
     .func2 {
@@ -786,17 +794,17 @@ p {
     }
 
     .func4 {
-        bottom: -5%;
+        bottom: -3%;
         left: 3%;
     }
 
     .func5 {
-        right: 4%;
-        bottom: 7%;
+        right: 1%;
+        bottom: 6%;
     }
 
     .func3 {
-        top: 37%;
+        top: 41%;
         left: 26%;
     }
 
