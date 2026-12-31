@@ -269,4 +269,23 @@ p {
     .sea-three-web {
         display: none;
     }
+
+    .sea-three-mob span {
+        font-family: var(--slate-heading-family);
+    }
+
+    .sea-three-mob .col-12 {
+        display: flex;
+        margin-bottom: 20px;
+        background-color: var(--slate-gray-shade4);
+        margin: 10px 10px 20px 10px;
+        padding: 0;
+    }
+    .sea-three-mob img{
+        height: 100%;
+    }
+
+    .sea-three-mob .text-content {
+        padding: 10px;
+    }
 }
