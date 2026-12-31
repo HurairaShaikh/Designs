@@ -1,3 +1,5 @@
+@import "./custom.css";
+
 :root {
     /* font families */
     --slate-heading-family: "Tactic-Bold";
@@ -41,7 +43,11 @@
     --slate-br-3: 26px;
 }
 
-p{
+h2 {
+    text-transform: uppercase;
+}
+
+p {
     font-size: var(--slate-font-sm);
 }
 
@@ -76,15 +82,88 @@ p{
 
 
 /* sea-second-section */
-.sea-second-section{
-    background-image: url(../public/images/sea\ 2\ section.webp);
+.sea-second-section {
+    /* background-image: url(../public/images/sea\ 2\ section.webp);
     background-size: cover;
     background-repeat: no-repeat;
     width: 100%;
-    height: 100%;
+    height: 100%; */
+    padding: 100px 0 200px 0;
 }
 
+.bg-image-sea {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    z-index: -1;
+}
 
+.bg-image-sea-mob {
+    display: none;
+}
+
+.sea-second-section h2,
+.sea-second-section span,
+.sea-second-section p {
+    color: var(--slate-light-color);
+}
+
+.sea-second-section span {
+    font-family: var(--slate-heading-family);
+}
+
+.sea-second-section hr {
+    border-color: var(--slate-light-color);
+}
+
+.sea-sec {
+    margin-bottom: 30px;
+}
+
+.features {
+    display: inline;
+    position: absolute;
+    bottom: 17px;
+    left: 97px;
+    font-size: var(--slate-font-sm);
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--slate-light-color);
+    backdrop-filter: blur(30px);
+
+}
+
+.features span {
+    font-family: var(--slate-body-family);
+}
+
+/* 3 section */
+.sea-three-row span {
+    color: var(--slate-light-color);
+    font-family: var(--slate-heading-family);
+}
+
+.sea-three-row p {
+    color: var(--slate-light-color);
+}
+
+.sea-three-row img {
+    width: 100%;
+}
+
+.sea-three-text1,
+.sea-three-text2,
+.sea-three-text3 {
+    position: absolute;
+    width: 32%;
+    bottom: 20%;
+    padding: 20px;
+}
+
+.benefits Span {
+    font-size: var(--slate-font-sm);
+}
 
 /* Responsive */
 @media screen and (min-width:1441px) {
@@ -103,15 +182,24 @@ p{
         width: 100%;
         overflow-x: hidden;
     }
+
 }
 
-@media screen and (max-width:1024px) {
+@media screen and (max-width:1032px) {
 
     html,
     body {
         width: 100%;
         overflow-x: hidden;
     }
+
+    .sea-three-text1,
+    .sea-three-text2,
+    .sea-three-text3 {
+        width: 32%;
+        bottom: 23%;
+    }
+
 }
 
 @media screen and (max-width:768px) {
@@ -125,6 +213,27 @@ p{
     .mob-nav .navbar-toggler-icon {
         background-image: url(../public/images/black\ dropdown.webp) !important;
     }
+
+    .features {
+        display: none;
+    }
+
+    .sea-second-section {
+        padding: 40px 0 550px 0;
+    }
+
+    .bg-image-sea {
+        display: none;
+    }
+
+    .bg-image-sea-mob {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        z-index: -1;
+    }
 }
 
 @media screen and (max-width:576px) {
@@ -133,5 +242,13 @@ p{
     body {
         width: 100%;
         overflow-x: hidden;
+    }
+
+    .sea-second-section h2 {
+        font-size: var(--slate-font-lg);
+    }
+
+    .sea-second-section svg {
+        width: 40px;
     }
 }
